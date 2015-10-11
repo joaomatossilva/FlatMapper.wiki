@@ -73,9 +73,34 @@ This library connects into the `Stream` class of the core framework. This way, d
     //Writing data
     using (var fileStream = File.OpenWrite("c:\temp\data.txt"))
     {
-        var flatfile = new FlatFile<TestObject>(layout, fileStream)
+        var flatfile = new FlatFile<TestObject>(layout, fileStream);
         flatfile.Write(listOfObjects);
     }
 
 ### Error Handling
 
+Optionally, per line/object instance you can control the behavior if any error is thrown due to some unexpected format or any other error, for that matter.
+By specifying a `Func<string, Exception, bool>` into the `handleEntryReadError` parameter of the constructor of `FlatFile<T>`, every-time any input error occurs, that function is executed, with the line and the `Exception` that was thrown. If that function returns `true` the Exception is ignored, and the import continues. If not, the `Exception` that originated the call, will be re-thrown.
+
+    private bool HandleEntryReadError(string line, Exception exception)
+    {
+        Log.LogError("Error reading line :" + line, exception);
+        return true;
+    }
+    
+    /* ... */
+    var flatfile = new FlatFile<TestObject>(layout, fileStream, HandleEntryReadError);
+
+
+## Performance
+
+No performance tests were done yet.
+
+
+## The Road to 1.0
+
+Before the 1.0 release, there is some stuff that I would like to present in the library.
+
++ Async 
++ Support for more core types
++ Support for custom converters

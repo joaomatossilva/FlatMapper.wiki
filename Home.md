@@ -104,3 +104,4 @@ Before the 1.0 release, there is some stuff that I would like to present in the 
 + Async 
 + Support for more core types
 + Support for custom converters
++ IL generation of mapping function

@@ -5,6 +5,8 @@ FlatMapper is a library to import and export data from and to plain text files.
 
 Plain text files are still very widely used on legacy systems and a favorite format for Human-to-System interface. This project was born from a need to read and write data from plain text files. I needed a lightweight module that would do just that, no extra needless weight. Since most of the libraries that I found at the time were either code intrusive, or had extra dependencies, I decided to write my own.
 
+My goal was to write it with a nice fluent API, must be simple to use, minimal dependencies and dependents and fast! I had a great time developing it (I still do).
+
 Since the project that originated this library, I already used it again on 2 other projects.
 
 ## Key Features

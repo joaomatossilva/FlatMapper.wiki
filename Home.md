@@ -106,4 +106,4 @@ Before the 1.0 release, there is some stuff that I would like to present in the 
 
 + Async (for this to actually work, it will need to work by blocks, dropping the Iterative reads feature)
 + Better support for more core types (especially DateTime)
-+ Support for custom converters
++ Support for custom type converters

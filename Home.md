@@ -9,15 +9,16 @@ Since the project that originated this library, I already used it again on 2 oth
 
 ## Key Features
 
++ Fast - Only uses Static Reflection and Dynamic methods
 + It supports character delimited and fixed length files
-+ Non intrusive - You don't have to change your code
++ Non intrusive - You don't have to change your code. Any POCO will work
 + No external Dependencies
-+ Simple to use
 + Iterative reads - Doesn't need to load the entire file into memory
-+ Multi-line support - Only on character delimited and quoted
++ Multi-line support - Only if character delimited and quoted
 + Nullables support
 + Fluent Interface
 + Per line Error handling
++ Simple to use
 
 ## How to use
 
@@ -101,7 +102,6 @@ No performance tests were done yet.
 
 Before the 1.0 release, there is some stuff that I would like to present in the library.
 
-+ Async 
-+ Support for more core types
++ Async (for this to actually work, it will need to work by blocks, dropping the Iterative reads feature)
++ Better support for more core types (especially DateTime)
 + Support for custom converters
-+ IL generation of mapping function

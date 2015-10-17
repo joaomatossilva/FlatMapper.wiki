@@ -121,6 +121,6 @@ Before the 1.0 release, there is some stuff that I would like to have in the lib
 
 ## Ideas
 
-Some ideas for after 1.0..
+Some other ideas for after 1.0..
 
 + Per line/record Layout.. using a discriminator as base.

@@ -118,3 +118,9 @@ Before the 1.0 release, there is some stuff that I would like to have in the lib
 + Async (for this to actually work, it will need to work by blocks, dropping the Iterative reads feature)
 + Better support for more core types (especially DateTime)
 + Support for custom type converters
+
+## Ideas
+
+Some ideas for after 1.0..
+
++ Per line/record Layout.. using a discriminator as base.

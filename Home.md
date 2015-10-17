@@ -3,9 +3,9 @@ FlatMapper
 
 FlatMapper is a library to import and export data from and to plain text files.
 
-Plain text files are still very widely used on legacy systems and a favorite format for Human-to-System interface. This project was born from a need to read and write data from plain text files. I needed a lightweight module that would do just that, no extra needless weight. Since most of the libraries that I found at the time were either code intrusive, or had extra dependencies, I decided to write my own.
+Plain text files are still very widely used on legacy systems and still a favorite format for Human-to-System interface. This project was born from a need to read and write data from plain text files. I needed a lightweight module that would do just that, no extra needless weight. Since most of the libraries that I found at the time were either code intrusive, or had extra dependencies, I decided to write my own.
 
-My goal was to write it with a nice fluent API, must be simple to use, minimal dependencies and dependents and fast! I had a great time developing it (I still do).
+My goal was to write it with a nice fluent API, must be simple to use, minimal dependencies and dependents and fast! It must work with any POCO and should not be bloated with features that are not part of the core. I had a great time developing it (I still do).
 
 Since the project that originated this library, I already used it again on 2 other projects.
 
@@ -55,10 +55,10 @@ In the following sections, you'll find out how to setup the file layout with bot
     var layout = new Layout<TestObject>.DelimitedLayout()
 		            .WithDelimiter(";")
 		            .WithQuote("\"")
-					.HeaderLines(1)
-		            .WithMember(o => o.Id, set => set.WithLenght(5).WithLeftPadding('0'))
-		            .WithMember(o => o.Description, set => set.WithLenght(25).WithRightPadding(' '))
-		            .WithMember(o => o.NullableInt, set => set.WithLenght(5).AllowNull("=Null").WithLeftPadding('0'));
+			    .HeaderLines(1)
+		            .WithMember(o => o.Id, set => set.WithLenght(5))
+		            .WithMember(o => o.Description, set => set.WithLenght(25))
+		            .WithMember(o => o.NullableInt, set => set.WithLenght(5).AllowNull("=Null"));
 
 With this setup is also possible to have multi-line fields, as long they are Quoted.
 

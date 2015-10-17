@@ -55,7 +55,7 @@ In the following sections, you'll find out how to setup the file layout with bot
     var layout = new Layout<TestObject>.DelimitedLayout()
 		            .WithDelimiter(";")
 		            .WithQuote("\"")
-                            .HeaderLines(1)
+                    .HeaderLines(1)
 		            .WithMember(o => o.Id, set => set.WithLenght(5))
 		            .WithMember(o => o.Description, set => set.WithLenght(25))
 		            .WithMember(o => o.NullableInt, set => set.WithLenght(5).AllowNull("=Null"));

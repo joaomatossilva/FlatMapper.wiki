@@ -22,6 +22,11 @@ Since the project that originated this library, I already used it again on 2 oth
 + Per line Error handling
 + Simple to use
 
+## How to install
+
+To install Flatmapper, run the following command in the Package Manager Console
+![Install-Package Flatmapper](http://i1299.photobucket.com/albums/ag77/kappyzor/Blog/install_flatmapper_zpsmnkivu93.png)
+
 ## How to use
 
 Before we start reading or writing from files, we need to specify the layout of the file. We only need to do this once.
@@ -97,7 +102,13 @@ By specifying a `Func<string, Exception, bool>` into the `handleEntryReadError` 
 
 ## Performance
 
-No performance tests were done yet.
+Basic performance tests are made on https://github.com/kappy/FlatMapper.PerformanceTests
+For the test, I used a record with 3 parameters (very similar to the previous examples), 1.000.000 of them.
+The files generated were about 22 MB, and this were the results:
+![Performance Test results](http://i1299.photobucket.com/albums/ag77/kappyzor/Blog/performance_zpskzhfwzvu.png)
+
+The test was run on a i7 Q740 @ 1.73GHz, SSD, and 6GB Ram.
+This test used the nuget package. On Recent tests, I discovered that a local build from the sources, using VS 2015, results on quite some performance gain, maybe because of different compiler versions.
 
 
 ## The Road to 1.0

@@ -19,7 +19,7 @@ Since the project that originated this library, I already used it again on 2 oth
 + Multi-line support - Only if character delimited and quoted
 + Nullables support
 + Fluent Interface
-+ Per line Error handling
++ Per line/record Error handling
 + Simple to use
 
 ## How to install

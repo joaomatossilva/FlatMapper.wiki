@@ -113,7 +113,7 @@ This test used the nuget package. On Recent tests, I discovered that a local bui
 
 ## The Road to 1.0
 
-Before the 1.0 release, there is some stuff that I would like to present in the library.
+Before the 1.0 release, there is some stuff that I would like to have in the library.
 
 + Async (for this to actually work, it will need to work by blocks, dropping the Iterative reads feature)
 + Better support for more core types (especially DateTime)

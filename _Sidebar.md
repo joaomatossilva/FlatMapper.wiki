@@ -7,7 +7,7 @@
     * [Error Handling](#error-handling)
 * [Plays well with others](#plays-well-with-others)
 * [Performance](#performance)
-* [The Road to 1.0](#the-road-to-1.0)
+* [The Road to 1.0](#the-road-to-10)
 * [Ideas](#ideas)
 * [License and Contributions](#license-and-contributions)
 * [Thanks](#thanks)

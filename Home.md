@@ -99,6 +99,35 @@ By specifying a `Func<string, Exception, bool>` into the `handleEntryReadError` 
     /* ... */
     var flatfile = new FlatFile<TestObject>(layout, fileStream, HandleEntryReadError);
 
+### Plays well with others
+
+One of the core philosophies behind this library is that there are other libraries that already excel on they're goal, so this should not be a one library make all, but a one goal library that follow the standards and can play well with others.
+
+An example of that is how this library can work with [Dapper](https://github.com/StackExchange/dapper-dot-net) in order to import and export data from the database.
+
+        public void ImportData(IDbConnection connection)
+        {
+            using (var file = File.OpenRead(ImportFile))
+            {
+                var flatfile = new FlatFile<TestObject>(layout, file);
+                var itemsEnumerable = flatfile.Read();
+                connection.Execute("spInsertItem", itemsEnumerable);
+            }
+        }
+
+        public void ExportData(IDbConnection connection)
+        {
+            using (var file = File.OpenWrite(ImportFile))
+            {
+                var flatfile = new FlatFile<TestObject>(layout, file);
+                var query = "select Id, Description, NullableInt from TestDataTable";
+                var items = connection.Query<TestObject>(query);
+                flatfile.Write(items);
+            }
+        }
+
+Since is works with every POCO and there is no code intrusion in any way, there is no outstanding reason why this won't work as well with EntityFramework or any other micro or full fledged ORM.
+
 
 ## Performance
 
@@ -124,3 +153,15 @@ Before the 1.0 release, there is some stuff that I would like to have in the lib
 Some other ideas for after 1.0..
 
 + Per line/record Layout.. using a discriminator as base.
+
+## License and Contributions
+
+Contributions are welcome, either bug-fixes, new features, or just filing up issues with ideas and suggestions. Any feedback is appreciated.
+
+This library open source and licensed under Apache License 2.0.
+
+## Thanks
+
+Need to thank my wife for all those nights were the attention was on the computer and not on her;
+My company [Mindbus](www.mindbus.com) that allowed me not only using my library on live projects but helped me fine tuning it;
+My colleague Nuno Santos the man that originally wrote the Multi-line parser.

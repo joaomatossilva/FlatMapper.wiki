@@ -45,9 +45,9 @@ In the following sections, you'll find out how to setup the file layout with bot
 
     var layout = new Layout<TestObject>.FixedLengthLayout()
 					.HeaderLines(1)
-					.WithMember(o => o.Id, set => set.WithLenght(5).WithLeftPadding('0'))
-					.WithMember(o => o.Description, set => set.WithLenght(25).WithRightPadding(' '))
-					.WithMember(o => o.NullableInt, set => set.WithLenght(5).AllowNull("=Null").WithLeftPadding('0'));
+					.WithMember(o => o.Id, set => set.WithLength(5).WithLeftPadding('0'))
+					.WithMember(o => o.Description, set => set.WithLength(25).WithRightPadding(' '))
+					.WithMember(o => o.NullableInt, set => set.WithLength(5).AllowNull("=Null").WithLeftPadding('0'));
     
 
 ### Delimited Layout
@@ -56,9 +56,9 @@ In the following sections, you'll find out how to setup the file layout with bot
 		            .WithDelimiter(";")
 		            .WithQuote("\"")
                     .HeaderLines(1)
-		            .WithMember(o => o.Id, set => set.WithLenght(5))
-		            .WithMember(o => o.Description, set => set.WithLenght(25))
-		            .WithMember(o => o.NullableInt, set => set.WithLenght(5).AllowNull("=Null"));
+		            .WithMember(o => o.Id, set => set.WithLength(5))
+		            .WithMember(o => o.Description, set => set.WithLength(25))
+		            .WithMember(o => o.NullableInt, set => set.WithLength(5).AllowNull("=Null"));
 
 With this setup is also possible to have multi-line fields, as long they are Quoted.
 

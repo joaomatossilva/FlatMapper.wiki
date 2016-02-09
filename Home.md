@@ -11,13 +11,14 @@ Since the project that originated this library, I already used it again on 2 oth
 
 ## Key Features
 
-+ Fast - Only uses Static Reflection and Dynamic methods
++ Fast - Uses Static Reflection and Dynamic methods
 + It supports character delimited and fixed length files
 + Non intrusive - You don't have to change your code. Any POCO will work
 + No external Dependencies
 + Iterative reads - Doesn't need to load the entire file into memory
-+ Multi-line support - Only if character delimited and quoted
++ Multi-line support (Only on character delimited and quoted)
 + Nullables support
++ Vitually any type support with FieldValueConverters
 + Fluent Interface
 + Per line/record Error handling
 + Simple to use
@@ -37,6 +38,8 @@ Imagine the following scenario. We need to read and write from text files to and
         public int Id { get; set; }
         public string Description { get; set; }
         public int? NullableInt { get; set; }
+        public Gender? NullableEnum { get; set; }
+        public DateTime Date { get; set; }
     }
 
 In the following sections, you'll find out how to setup the file layout with both fixed length and character delimited.
@@ -47,7 +50,8 @@ In the following sections, you'll find out how to setup the file layout with bot
 					.HeaderLines(1)
 					.WithMember(o => o.Id, set => set.WithLength(5).WithLeftPadding('0'))
 					.WithMember(o => o.Description, set => set.WithLength(25).WithRightPadding(' '))
-					.WithMember(o => o.NullableInt, set => set.WithLength(5).AllowNull("=Null").WithLeftPadding('0'));
+					.WithMember(o => o.NullableInt, set => set.WithLength(5).AllowNull("=Null").WithLeftPadding('0'))
+                                        .WithMember(o => o.Date, set => set.WithLength(19).WithFormat(new CultureInfo("pt-PT"))); //PT-pt default dates are always fixed 19 chars "13-12-2015 23:41:41"
     
 
 ### Delimited Layout
@@ -58,7 +62,8 @@ In the following sections, you'll find out how to setup the file layout with bot
                     .HeaderLines(1)
 		            .WithMember(o => o.Id, set => set.WithLength(5))
 		            .WithMember(o => o.Description, set => set.WithLength(25))
-		            .WithMember(o => o.NullableInt, set => set.WithLength(5).AllowNull("=Null"));
+		            .WithMember(o => o.NullableInt, set => set.WithLength(5).AllowNull("=Null"))
+                            .WithMember(o => o.Date, set => set.WithFormat(new CultureInfo("pt-PT")));
 
 With this setup is also possible to have multi-line fields, as long they are Quoted.
 

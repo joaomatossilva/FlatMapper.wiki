@@ -12,6 +12,7 @@ Since the project that originated this library, I already used it again on 2 oth
 ## Key Features
 
 + Fast - Uses Static Reflection and Dynamic methods
++ LINQ Compatible
 + It supports character delimited and fixed length files
 + Non intrusive - You don't have to change your code. Any POCO will work
 + No external Dependencies

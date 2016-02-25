@@ -172,6 +172,6 @@ This library open source and licensed under Apache License 2.0.
 
 Need to thank my wife for all those nights were the attention was on the computer and not on her;
 
-My company [Mindbus](www.mindbus.com) that allowed me not only using my library on live projects but helped me fine tuning it;
+My company [Mindbus](http://www.mindbus.com) that allowed me not only using my library on live projects but helped me fine tuning it;
 
 My colleague Nuno Santos the man that originally wrote the Multi-line parser.
